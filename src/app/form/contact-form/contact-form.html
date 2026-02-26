@@ -1,0 +1,81 @@
+<div [formGroup]="contactGroup">
+  
+  <div class="search-section">
+    <label>Szybkie wyszukiwanie (Nazwa lub NIP)</label>
+    <div class="search-wrapper">
+      <input type="text" 
+             class="search-bar" 
+             placeholder="Wpisz min. 3 znaki aby przeszukać bazę..."
+             (input)="onSearchInput($event)">
+      
+      <div class="search-results-box" *ngIf="searchResults.length > 0">
+        <div *ngFor="let res of searchResults" 
+             class="search-result-item" 
+             (click)="selectContact(res)">
+          <div class="res-name">{{ res.name }}</div>
+          <div class="res-nip">NIP: {{ res.nip }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-grid">
+    <div class="field">
+      <label>NIP</label>
+      <div class="input-with-action">
+        <input formControlName="nip" placeholder="10 cyfr">
+        <button type="button" (click)="fetchGusData()" class="btn-gus">GUS</button>
+      </div>
+    </div>
+    
+    <div class="field">
+      <label>ID Bazy</label>
+      <input formControlName="contact_id" readonly class="readonly">
+    </div>
+
+    <div class="field span-2">
+      <label>Nazwa podmiotu</label>
+      <input formControlName="name" placeholder="Pełna nazwa firmy">
+    </div>
+
+    <div class="field">
+      <label>REGON</label>
+      <input formControlName="regon">
+    </div>
+
+    <div class="field">
+      <label>Typ (2-JDG, 3-Spółka)</label>
+      <input type="number" formControlName="type_id">
+    </div>
+  </div>
+
+  <div class="dynamic-lists-wrapper">
+    <div class="dynamic-list">
+      <label>E-maile</label>
+      <div formArrayName="emails">
+        <div *ngFor="let mail of getArray('emails').controls; let i=index" class="list-row">
+          <input [formControlName]="i" placeholder="mail@firma.pl">
+          <button type="button" 
+                  (click)="removeItem('emails', i)" 
+                  class="btn-remove" 
+                  *ngIf="getArray('emails').length > 1">✕</button>
+        </div>
+      </div>
+      <button type="button" (click)="addItem('emails')" class="btn-add">+ Dodaj e-mail</button>
+    </div>
+
+    <div class="dynamic-list">
+      <label>Telefony</label>
+      <div formArrayName="phones">
+        <div *ngFor="let phone of getArray('phones').controls; let i=index" class="list-row">
+          <input [formControlName]="i" placeholder="123456789">
+          <button type="button" 
+                  (click)="removeItem('phones', i)" 
+                  class="btn-remove" 
+                  *ngIf="getArray('phones').length > 1">✕</button>
+        </div>
+      </div>
+      <button type="button" (click)="addItem('phones')" class="btn-add">+ Dodaj telefon</button>
+    </div>
+  </div>
+</div>

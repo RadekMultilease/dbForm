@@ -1,116 +1,24 @@
 <div class="container">
   <form [formGroup]="mainForm" (ngSubmit)="saveEverything()">
     
-    <fieldset formGroupName="client">
+    <fieldset>
       <legend>1. Dane Klienta</legend>
-      <ng-container *ngTemplateOutlet="contactFields; context: { group: 'client' }"></ng-container>
+      <app-contact-form [contactGroup]="mainForm.get('client')"></app-contact-form>
     </fieldset>
 
     <fieldset formGroupName="sales">
-      <legend>2. Parametry Sprzedaży</legend>
-      <div class="form-grid">
-        <div class="field span-2">
-          <label>Produkt / Program</label>
-          <input formControlName="product_name" placeholder="Np. Leasing Operacyjny">
-        </div>
-        <div class="field">
-          <label>Cena Netto</label>
-          <input type="number" formControlName="price_net">
-        </div>
-        <div class="field">
-          <label>VAT (%)</label>
-          <input type="number" formControlName="vat_rate">
-        </div>
-        <div class="field">
-          <label>Okres (msc)</label>
-          <input type="number" formControlName="period_months">
-        </div>
-      </div>
-    </fieldset>
+      </fieldset>
 
-    <fieldset formGroupName="vendor">
+    <fieldset>
       <legend>3. Dane Dostawcy</legend>
-      <ng-container *ngTemplateOutlet="contactFields; context: { group: 'vendor' }"></ng-container>
+      <app-contact-form [contactGroup]="mainForm.get('vendor')"></app-contact-form>
     </fieldset>
 
     <fieldset formGroupName="item">
-      <legend>4. Przedmiot Leasingu</legend>
-      <div class="form-grid">
-        <div class="field span-2">
-          <label>Opis przedmiotu</label>
-          <textarea formControlName="description" rows="2"></textarea>
-        </div>
-        <div class="field">
-          <label>Typ (ID)</label>
-          <input type="number" formControlName="item_type_id">
-        </div>
-        <div class="field">
-          <label>Rok produkcji</label>
-          <input type="number" formControlName="year">
-        </div>
-        <div class="field span-2">
-          <label>VIN / Numer seryjny</label>
-          <input formControlName="vin">
-        </div>
-      </div>
-    </fieldset>
+      </fieldset>
 
     <div class="actions">
-      <button type="submit" class="btn-save" [disabled]="mainForm.invalid">Zapisz ofertę do bazy</button>
+      <button type="submit" class="btn-save" [disabled]="mainForm.invalid">Zapisz ofertę</button>
     </div>
   </form>
 </div>
-
-<ng-template #contactFields let-group="group">
-  <div [formGroupName]="group">
-    <div class="form-grid">
-      <div class="field">
-        <label>NIP</label>
-        <div class="input-with-action">
-          <input formControlName="nip" placeholder="10 cyfr">
-          <button type="button" (click)="fetchGusData(group)" class="btn-gus">GUS</button>
-        </div>
-      </div>
-      <div class="field">
-        <label>ID Bazy</label>
-        <input formControlName="contact_id" readonly class="readonly">
-      </div>
-      <div class="field span-2">
-        <label>Nazwa podmiotu</label>
-        <input formControlName="name" placeholder="Pełna nazwa firmy">
-      </div>
-      <div class="field">
-        <label>REGON</label>
-        <input formControlName="regon">
-      </div>
-      <div class="field">
-        <label>Typ (2-JDG, 3-Spółka)</label>
-        <input type="number" formControlName="type_id">
-      </div>
-    </div>
-
-    <div class="dynamic-lists-wrapper">
-      <div class="dynamic-list">
-        <label>E-maile</label>
-        <div formArrayName="emails">
-          <div *ngFor="let mail of getArray(group, 'emails').controls; let i=index" class="list-row">
-            <input [formControlName]="i" placeholder="mail@firma.pl">
-            <button type="button" (click)="removeItem(group, 'emails', i)" class="btn-remove" *ngIf="getArray(group, 'emails').length > 1">✕</button>
-          </div>
-        </div>
-        <button type="button" (click)="addItem(group, 'emails')" class="btn-add">+ Dodaj e-mail</button>
-      </div>
-
-      <div class="dynamic-list">
-        <label>Telefony</label>
-        <div formArrayName="phones">
-          <div *ngFor="let phone of getArray(group, 'phones').controls; let i=index" class="list-row">
-            <input [formControlName]="i" placeholder="123456789">
-            <button type="button" (click)="removeItem(group, 'phones', i)" class="btn-remove" *ngIf="getArray(group, 'phones').length > 1">✕</button>
-          </div>
-        </div>
-        <button type="button" (click)="addItem(group, 'phones')" class="btn-add">+ Dodaj telefon</button>
-      </div>
-    </div>
-  </div>
-</ng-template>

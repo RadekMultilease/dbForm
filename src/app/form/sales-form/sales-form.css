@@ -1,0 +1,85 @@
+/* --- Baza formularza (zapożyczona z reszty aplikacji) --- */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field.span-2 {
+  grid-column: span 2;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 5px;
+}
+
+input, textarea {
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+}
+
+input:focus {
+  border-color: #2563eb;
+  outline: none;
+}
+
+/* --- Sekcja Kalkulatora (specyficzna dla tego formularza) --- */
+.calculator-box {
+  grid-column: span 2; /* Ważne: to sprawia, że box zajmuje całą szerokość */
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 15px;
+  background-color: #f0f9ff; /* Delikatnie inny kolor, żeby wyróżnić sekcję */
+  border: 1px solid #bae6fd;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.calculator-box button {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.calculator-box button:hover {
+  background-color: #2563eb;
+}
+
+/* --- Przycisk zapisu --- */
+button[type="submit"] {
+  margin-top: 20px;
+  background-color: #10b981;
+  color: white;
+  border: none;
+  padding: 15px 40px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+}
+
+button[type="submit"]:disabled {
+  background-color: #cbd5e1;
+  cursor: not-allowed;
+}

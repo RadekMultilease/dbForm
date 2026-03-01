@@ -2,11 +2,13 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ContactFormComponent } from '../contact-form/contact-form';
+import { SalesFormComponent } from "../sales-form/sales-form";
+import { ItemForm } from "../item-form/item-form";
 
 @Component({
   selector: 'app-main-form',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, ContactFormComponent],
+  imports: [CommonModule, ReactiveFormsModule, ContactFormComponent, SalesFormComponent, ItemForm],
   templateUrl: './main-form.html',
   styleUrls: ['./main-form.css']
 })
@@ -50,5 +52,13 @@ export class MainFormComponent {
     } else {
       this.mainForm.markAllAsTouched();
     }
+  }
+
+  get clientGroup(): FormGroup {
+  return this.mainForm.get('client') as FormGroup;
+  }
+
+  get vendorGroup(): FormGroup {
+    return this.mainForm.get('vendor') as FormGroup;
   }
 }

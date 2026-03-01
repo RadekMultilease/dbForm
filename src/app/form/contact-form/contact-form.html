@@ -1,7 +1,7 @@
 <div [formGroup]="contactGroup">
   
   <div class="search-section">
-    <label>Szybkie wyszukiwanie (Nazwa lub NIP)</label>
+    <label>Zczytaj rekord z bazy</label>
     <div class="search-wrapper">
       <input type="text" 
              class="search-bar" 
@@ -9,6 +9,9 @@
              (input)="onSearchInput($event)">
       
       <div class="search-results-box" *ngIf="searchResults.length > 0">
+        <div class="loading-indicator" *ngIf="isSearching">
+          Szukam<span class="dots"></span>
+        </div>
         <div *ngFor="let res of searchResults" 
              class="search-result-item" 
              (click)="selectContact(res)">
@@ -27,6 +30,11 @@
         <button type="button" (click)="fetchGusData()" class="btn-gus">GUS</button>
       </div>
     </div>
+
+    <div class="clear-wrapper">
+      <button type="button" (click)="clearForm()" class="btn-clear">Wyczyść</button>
+    </div>
+
     
     <div class="field">
       <label>ID Bazy</label>

@@ -3,22 +3,25 @@
     
     <fieldset>
       <legend>1. Dane Klienta</legend>
-      <app-contact-form [contactGroup]="mainForm.get('client')"></app-contact-form>
+      <app-contact-form [contactGroup]="clientGroup"></app-contact-form>
     </fieldset>
 
-    <fieldset formGroupName="sales">
-      </fieldset>
+    <fieldset>
+      <legend>2. Sprzedaż </legend>
+      <app-sales-form></app-sales-form>
+    </fieldset>
 
     <fieldset>
       <legend>3. Dane Dostawcy</legend>
-      <app-contact-form [contactGroup]="mainForm.get('vendor')"></app-contact-form>
+      <app-contact-form [contactGroup]="vendorGroup"></app-contact-form>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Przedmiot</legend>
+      <app-item-form></app-item-form>
     </fieldset>
 
     <fieldset formGroupName="item">
       </fieldset>
-
-    <div class="actions">
-      <button type="submit" class="btn-save" [disabled]="mainForm.invalid">Zapisz ofertę</button>
-    </div>
   </form>
 </div>

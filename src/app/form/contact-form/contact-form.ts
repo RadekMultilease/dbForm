@@ -18,6 +18,7 @@ export class ContactFormComponent implements OnInit, OnDestroy {
   // Mechanizm do obsługi strumienia wyszukiwania
   private searchSubject = new Subject<string>();
   private destroy$ = new Subject<void>();
+  isSearching: boolean = false;
 
   constructor(private fb: FormBuilder) {}
 
@@ -29,6 +30,21 @@ export class ContactFormComponent implements OnInit, OnDestroy {
       takeUntil(this.destroy$)     // Posprzątaj po zamknięciu komponentu
     ).subscribe(searchText => {
       this.executeSearch(searchText);
+    });
+
+    this.contactGroup.get('nip')?.valueChanges
+    .pipe(takeUntil(this.destroy$))
+    .subscribe(value => {
+      if (value) {
+        // Usuwa spacje i myślniki
+        const cleaned = value.replace(/[- ]/g, ''); 
+        
+        // Zmień wartość tylko jeśli faktycznie coś zostało wyczyszczone
+        // emitEvent: false zapobiega nieskończonej pętli
+        if (value !== cleaned) {
+          this.contactGroup.get('nip')?.patchValue(cleaned, { emitEvent: false });
+        }
+      }
     });
   }
 
@@ -45,15 +61,19 @@ export class ContactFormComponent implements OnInit, OnDestroy {
 
   // Ta funkcja wykonuje realne zapytanie do API
   async executeSearch(text: string) {
-    if (text.length >= 3) {
-      try {
-        const response = await fetch(`http://localhost:3000/api/contacts/search?q=${encodeURIComponent(text)}`);
-        this.searchResults = await response.json();
-      } catch (err) {
-        console.error('Błąd wyszukiwania:', err);
-      }
-    } else {
+    if (text.length < 3) {
       this.searchResults = [];
+      return;
+    }
+
+    this.isSearching = true; // Start animacji
+    try {
+      const response = await fetch(`http://localhost:3000/api/contacts/search?q=${encodeURIComponent(text)}`);
+      this.searchResults = await response.json();
+    } catch (err) {
+      console.error('Błąd wyszukiwania:', err);
+    } finally {
+      this.isSearching = false; // Stop animacji (zadziała nawet przy błędzie!)
     }
   }
 
@@ -108,10 +128,12 @@ export class ContactFormComponent implements OnInit, OnDestroy {
   }
 
   async fetchGusData() {
+    console.log("fetch gus data")
     const nip = this.contactGroup.get('nip')?.value;
     if (!nip || nip.length !== 10) return alert('Wpisz poprawny NIP');
     try {
       const response = await fetch(`http://localhost:3000/api/gus/${nip}`);
+      console.log(response)
       const data = await response.json();
       if (data) {
         this.contactGroup.patchValue({
@@ -121,5 +143,25 @@ export class ContactFormComponent implements OnInit, OnDestroy {
         });
       }
     } catch (err) { alert('Błąd GUS'); }
+  }
+
+  clearForm() {
+    // 1. Resetuje wszystkie pola typu tekst/numer do stanu null/pusty
+    this.contactGroup.reset();
+
+    // 2. Czyści tablice dynamiczne (emails i phones)
+    const emailsArray = this.getArray('emails');
+    const phonesArray = this.getArray('phones');
+
+    while (emailsArray.length) {
+      emailsArray.removeAt(0);
+    }
+    while (phonesArray.length) {
+      phonesArray.removeAt(0);
+    }
+
+    // 3. Dodaje po jednym pustym polu startowym
+    this.addItem('emails');
+    this.addItem('phones');
   }
 }

@@ -1,0 +1,55 @@
+<form [formGroup]="salesForm" (ngSubmit)="submitForm()">
+  <div class="form-grid">
+    <div class="field">
+      <label>Tytuł sprzedaży</label>
+      <input formControlName="title" placeholder="np. Umowa X">
+    </div>
+
+    <div class="field">
+      <label>Data podpisania</label>
+      <input type="date" formControlName="signing_date">
+    </div>
+
+    <div class="calculator-box">
+      <label>Ilość miesięcy:</label>
+      <input type="number" formControlName="months_count" style="width: 60px;">
+      <button type="button" (click)="calculateDates()">Wylicz daty</button>
+    </div>
+
+    <div class="field">
+      <label>Data wznowienia</label>
+      <input type="date" formControlName="resumption_date">
+    </div>
+
+    <div class="field">
+      <label>Data zakończenia</label>
+      <input type="date" formControlName="end_date">
+    </div>
+
+    <div class="field">
+      <label>Wartość pojazdu</label>
+      <input type="number" formControlName="vehicle_value" placeholder="0.00">
+    </div>
+
+    <div class="field">
+      <label>Prowizja</label>
+      <input type="number" formControlName="commission" placeholder="0.00">
+    </div>
+
+    <div class="field span-2">
+      <label>Produkt</label>
+      <select formControlName="product_id" (click)="fetchProducts()">
+        <option [ngValue]="null" disabled selected>Wybierz produkt z listy...</option>
+        <option *ngIf="loadingProducts" disabled>Ładowanie...</option>
+        <option *ngFor="let p of products" [value]="p.id">
+          {{ p.name }} ({{ p.price }} PLN)
+        </option>
+      </select>
+    </div>
+
+    <div class="field span-2">
+      <label>Notatka (Details)</label>
+      <textarea formControlName="details"></textarea>
+    </div>
+  </div>
+</form>

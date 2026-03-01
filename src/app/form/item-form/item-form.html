@@ -1,0 +1,27 @@
+<div [formGroup]="itemGroup" class="form-grid">
+  
+  <div class="field span-2">
+    <label>Typ przedmiotu</label>
+    <select formControlName="type_id" (click)="fetchItemTypes()">
+      <option [ngValue]="null" disabled selected>Wybierz typ...</option>
+      <option *ngIf="loading" disabled>Ładowanie...</option>
+      <option *ngFor="let t of itemTypes" [value]="t.id">{{ t.name }}</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label>Marka</label>
+    <input formControlName="brand" placeholder="np. Toyota">
+  </div>
+
+  <div class="field">
+    <label>Model</label>
+    <input formControlName="model" placeholder="np. Corolla">
+  </div>
+
+  <div class="field span-2">
+    <label>Numer rejestracyjny</label>
+    <input formControlName="registration_number" placeholder="np. GD 12345">
+  </div>
+
+</div>

@@ -23,9 +23,9 @@ export class ContactFormComponent implements OnInit, OnDestroy {
   constructor(private fb: FormBuilder) {}
 
   ngOnInit() {
-    // Konfiguracja "inteligentnego" wyszukiwania
+    // // Konfiguracja "inteligentnego" wyszukiwania
     this.searchSubject.pipe(
-      debounceTime(300),          // Czekaj 300ms po ostatnim znaku
+      debounceTime(100),          // Czekaj 300ms po ostatnim znaku
       distinctUntilChanged(),      // Nie szukaj, jeśli tekst się nie zmienił
       takeUntil(this.destroy$)     // Posprzątaj po zamknięciu komponentu
     ).subscribe(searchText => {
@@ -61,7 +61,7 @@ export class ContactFormComponent implements OnInit, OnDestroy {
 
   // Ta funkcja wykonuje realne zapytanie do API
   async executeSearch(text: string) {
-    if (text.length < 3) {
+    if (text.length <= 3) {
       this.searchResults = [];
       return;
     }

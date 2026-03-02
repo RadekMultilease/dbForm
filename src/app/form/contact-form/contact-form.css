@@ -129,6 +129,18 @@ input:focus {
   border-top: 1px dashed #e2e8f0;
 }
 
+.search-result-item {
+    border: 1px solid #666;
+    border-radius: 4px;
+    padding: 2px 4px;
+    cursor: pointer;
+}
+
+.search-result-item:hover {
+    background-color: #F59E0B;
+    transition: 1s;
+}
+
 .list-row {
   display: flex;
   gap: 8px;

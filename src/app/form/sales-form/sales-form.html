@@ -40,9 +40,11 @@
       <label>Produkt</label>
       <select formControlName="product_id" (click)="fetchProducts()">
         <option [ngValue]="null" disabled selected>Wybierz produkt z listy...</option>
-        <option *ngIf="loadingProducts" disabled>Ładowanie...</option>
-        <option *ngFor="let p of products" [value]="p.id">
-          {{ p.name }} ({{ p.price }} PLN)
+        
+        <option *ngIf="loadingProducts" disabled>Ładowanie danych...</option>
+        
+        <option *ngFor="let p of products" [ngValue]="p.id">
+          {{ p.product_name }} - {{ p.manufacturer_name }}
         </option>
       </select>
     </div>

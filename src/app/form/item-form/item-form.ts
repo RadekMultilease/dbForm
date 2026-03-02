@@ -19,10 +19,16 @@ export class ItemForm {
 
     this.loading = true;
     try {
-      const response = await fetch('/get/api/item-types');
-      this.itemTypes = await response.json();
-    } catch (e) {
-      console.error('Błąd pobierania typów', e);
+      const response = await fetch('http://localhost:3000/api/item-types');
+      const data = await response.json();
+
+      // Sortowanie (opcjonalnie: najpierw po grupie, potem po nazwie)
+      this.itemTypes = data.sort((a: any, b: any) => {
+        if (a.group !== b.group) return a.group.localeCompare(b.group);
+        return a.name.localeCompare(b.name);
+      });
+    } catch (err) {
+      console.error('Błąd pobierania typów:', err);
     } finally {
       this.loading = false;
     }

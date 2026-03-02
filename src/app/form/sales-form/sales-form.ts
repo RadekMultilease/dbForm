@@ -33,13 +33,17 @@ export class SalesFormComponent implements OnInit {
   }
 
   async fetchProducts() {
-    // Jeśli już mamy dane, nie pobieraj ponownie (optymalizacja)
     if (this.products.length > 0) return;
-
     this.loadingProducts = true;
     try {
       const response = await fetch('http://localhost:3000/api/products');
-      this.products = await response.json();
+      const data = await response.json();
+
+      // Sortowanie po nazwie produktu
+      this.products = data.sort((a: any, b: any) => 
+        a.product_name.localeCompare(b.product_name, 'pl', { sensitivity: 'base' })
+      );
+
     } catch (err) {
       console.error('Błąd pobierania produktów:', err);
     } finally {

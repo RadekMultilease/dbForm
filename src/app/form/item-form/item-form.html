@@ -5,7 +5,9 @@
     <select formControlName="type_id" (click)="fetchItemTypes()">
       <option [ngValue]="null" disabled selected>Wybierz typ...</option>
       <option *ngIf="loading" disabled>Ładowanie...</option>
-      <option *ngFor="let t of itemTypes" [value]="t.id">{{ t.name }}</option>
+      <option *ngFor="let t of itemTypes" [ngValue]="t.id">
+        {{ t.name }} - {{ t.subcategory }}
+      </option>
     </select>
   </div>
 
